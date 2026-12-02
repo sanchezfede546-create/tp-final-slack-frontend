@@ -1,16 +1,64 @@
-# React + Vite
+# Slack Clone - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interfaz web de un Slack simplificado: registro, login, workspaces, canales y mensajes. Trabajo Integrador Final de la Diplomatura en Web Full Stack (UTN.BA).
 
-Currently, two official plugins are available:
+- **Frontend desplegado:** https://tp-final-slack-frontend.vercel.app
+- **API desplegada:** https://tp-backend-slack.onrender.com
+- **Repo del backend:** https://github.com/sanchezfede546-create/tp-backend
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+> La API está en el plan gratuito de Render: si estuvo inactiva, la primera petición puede tardar ~50 segundos en responder.
 
-## React Compiler
+## Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React + Vite
+- React Router
+- Fetch API con token JWT (Bearer)
 
-## Expanding the ESLint configuration
+## Funcionalidades
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Registro de usuarios con verificación por email
+- Login y sesión con JWT
+- CRUD de workspaces
+- CRUD de canales dentro de un workspace
+- CRUD de mensajes dentro de un canal
+- Rutas protegidas: solo se puede crear, editar y eliminar estando logueado
+
+## Estructura
+
+```
+src/
+├── api/          llamadas al backend (auth, workspaces, channels, messages)
+├── components/   componentes reutilizables
+├── context/      estado de autenticación
+├── pages/        pantallas (login, registro, workspaces, canal)
+├── routes/       rutas y protección de rutas
+├── App.jsx
+└── main.jsx
+```
+
+## Variables de entorno
+
+Crear un archivo `.env` en la raíz:
+
+```
+VITE_API_URL=http://localhost:3000/api
+```
+
+En producción (Vercel) se configura con la URL pública del backend:
+
+```
+VITE_API_URL=https://tp-backend-slack.onrender.com/api
+```
+
+## Instalación y ejecución
+
+```bash
+npm install
+npm run dev
+```
+
+La app queda en `http://localhost:5173`. Requiere el backend corriendo (ver el repo del backend).
+
+## Deploy
+
+Desplegado en Vercel. Cada push a `main` genera un nuevo deploy.
